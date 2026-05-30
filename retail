@@ -1,0 +1,242 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { ShoppingCart, Bot, Boxes, BarChart3, Sparkles, ShieldCheck, Mail, Phone, Building2, ArrowRight, CheckCircle2, Users, Zap, Target, BrainCircuit } from "lucide-react";
+
+const colors = {
+  navy: "#0B1F6D",
+  royal: "#1E5BFF",
+  light: "#EAF2FF",
+  border: "#DCE6F5",
+  text: "#2F3542",
+  teal: "#00A8A8",
+};
+
+function SectionTitle({ eyebrow, title, subtitle }) {
+  return (
+    <div className="max-w-3xl mx-auto text-center mb-12">
+      <p className="text-sm font-bold tracking-[0.25em] uppercase text-blue-600 mb-3">{eyebrow}</p>
+      <h2 className="text-3xl md:text-5xl font-extrabold text-[#0B1F6D] leading-tight">{title}</h2>
+      {subtitle && <p className="mt-4 text-lg text-slate-600">{subtitle}</p>}
+    </div>
+  );
+}
+
+function FeatureCard({ icon: Icon, title, text }) {
+  return (
+    <motion.div whileHover={{ y: -6 }} className="rounded-3xl border border-[#DCE6F5] bg-white p-6 shadow-sm">
+      <div className="w-14 h-14 rounded-2xl bg-[#EAF2FF] flex items-center justify-center mb-5">
+        <Icon className="w-7 h-7 text-[#1E5BFF]" />
+      </div>
+      <h3 className="text-xl font-extrabold text-[#0B1F6D] mb-3">{title}</h3>
+      <p className="text-slate-600 leading-relaxed">{text}</p>
+    </motion.div>
+  );
+}
+
+function PricingCard({ name, price, features, highlighted }) {
+  return (
+    <div className={`rounded-3xl p-7 border shadow-sm ${highlighted ? "bg-[#0B1F6D] text-white border-[#0B1F6D]" : "bg-white text-slate-900 border-[#DCE6F5]"}`}>
+      <h3 className="text-2xl font-extrabold mb-2">{name}</h3>
+      <p className={highlighted ? "text-blue-100" : "text-slate-500"}>For {name === "Starter" ? "small stores" : name === "Professional" ? "growing retail teams" : "large retail networks"}</p>
+      <div className="mt-6 mb-6">
+        <span className="text-4xl font-black">{price}</span>
+        <span className={highlighted ? "text-blue-100" : "text-slate-500"}> / month</span>
+      </div>
+      <ul className="space-y-3 mb-8">
+        {features.map((f) => (
+          <li key={f} className="flex gap-3 items-start">
+            <CheckCircle2 className={`w-5 h-5 mt-0.5 ${highlighted ? "text-cyan-300" : "text-[#1E5BFF]"}`} />
+            <span className={highlighted ? "text-blue-50" : "text-slate-600"}>{f}</span>
+          </li>
+        ))}
+      </ul>
+      <button className={`w-full py-3 rounded-2xl font-bold ${highlighted ? "bg-white text-[#0B1F6D]" : "bg-[#EAF2FF] text-[#0B1F6D]"}`}>Choose Plan</button>
+    </div>
+  );
+}
+
+export default function AIRetailLandingPage() {
+  const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
+
+  return (
+    <main className="min-h-screen bg-white text-[#2F3542] font-sans">
+      <nav className="sticky top-0 z-50 backdrop-blur-xl bg-white/85 border-b border-[#DCE6F5]">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-[#0B1F6D] flex items-center justify-center">
+              <ShoppingCart className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <p className="font-black text-xl text-[#0B1F6D]">RetailAI</p>
+              <p className="text-xs text-slate-500 -mt-1">Intelligent Retail Platform</p>
+            </div>
+          </div>
+          <div className="hidden md:flex gap-8 text-sm font-semibold text-slate-600">
+            <a href="#solutions">Solutions</a>
+            <a href="#how">How it works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <a href="#contact" className="px-5 py-3 rounded-2xl bg-[#1E5BFF] text-white font-bold shadow-lg shadow-blue-500/20">Book a Demo</a>
+        </div>
+      </nav>
+
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#EAF2FF] via-white to-white" />
+        <div className="absolute right-0 top-20 w-[520px] h-[520px] bg-blue-200/30 blur-3xl rounded-full" />
+        <div className="relative max-w-7xl mx-auto px-6 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#DCE6F5] shadow-sm mb-6">
+              <Sparkles className="w-4 h-4 text-[#1E5BFF]" />
+              <span className="text-sm font-bold text-[#0B1F6D]">AI-powered retail intelligence</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-black text-[#0B1F6D] leading-[0.95] tracking-tight">
+              Transform Retail with AI-Powered Intelligence
+            </h1>
+            <p className="mt-6 text-xl text-slate-600 leading-relaxed max-w-xl">
+              Personalize shopping, optimize inventory, predict demand, and empower retail teams with autonomous AI agents built for modern commerce.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <a href="#contact" className="px-7 py-4 rounded-2xl bg-[#1E5BFF] text-white font-extrabold flex items-center justify-center gap-2 shadow-xl shadow-blue-500/25">
+                Request Demo <ArrowRight className="w-5 h-5" />
+              </a>
+              <a href="#solutions" className="px-7 py-4 rounded-2xl bg-white border border-[#DCE6F5] text-[#0B1F6D] font-extrabold flex items-center justify-center gap-2">
+                Explore Solutions
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="relative">
+            <div className="rounded-[2rem] bg-[#0B1F6D] p-5 shadow-2xl shadow-blue-950/20">
+              <div className="rounded-[1.5rem] bg-white p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <p className="text-sm text-slate-500 font-semibold">Retail Operations Dashboard</p>
+                    <h3 className="text-2xl font-black text-[#0B1F6D]">Live AI Insights</h3>
+                  </div>
+                  <div className="w-12 h-12 rounded-2xl bg-[#EAF2FF] flex items-center justify-center"><Bot className="text-[#1E5BFF]" /></div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  {["Conversion +24%", "Stockouts -31%", "Satisfaction 4.7/5", "Revenue +18%"].map((item) => (
+                    <div key={item} className="rounded-2xl bg-[#EAF2FF] p-4">
+                      <p className="font-black text-[#0B1F6D] text-xl">{item}</p>
+                      <p className="text-sm text-slate-500 mt-1">AI prediction</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-5 rounded-2xl border border-[#DCE6F5] p-5">
+                  <p className="font-extrabold text-[#0B1F6D] mb-3">Recommended Actions</p>
+                  <ul className="space-y-3 text-sm text-slate-600">
+                    <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-[#00A8A8]" /> Increase staffing between 4PM–7PM</li>
+                    <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-[#00A8A8]" /> Reorder high-demand electronics</li>
+                    <li className="flex gap-2"><CheckCircle2 className="w-5 h-5 text-[#00A8A8]" /> Launch personalized promotion bundle</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="solutions" className="py-20 px-6 bg-white">
+        <SectionTitle eyebrow="Solutions" title="Built for the Future of Retail" subtitle="Three AI capabilities that connect customer experience with smarter operations." />
+        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-6">
+          <FeatureCard icon={Bot} title="Personal Shopping Agent" text="A conversational AI assistant that understands customer preferences, builds product bundles, compares options, and completes shopping journeys." />
+          <FeatureCard icon={Boxes} title="Autonomous Inventory Agent" text="Monitors stock levels, predicts demand, places supplier orders, and prevents shortages across stores and channels." />
+          <FeatureCard icon={BarChart3} title="Store Operations Intelligence" text="Analyzes traffic, staffing, sales, promotions, and customer sentiment to recommend real-time operational improvements." />
+        </div>
+      </section>
+
+      <section className="py-20 px-6 bg-[#EAF2FF]">
+        <SectionTitle eyebrow="Business impact" title="From Data to Better Retail Decisions" subtitle="RetailAI helps teams move faster, reduce costs, and deliver more personalized shopping experiences." />
+        <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-5">
+          {[
+            [Target, "Higher Conversion", "AI recommendations help customers find relevant products faster."],
+            [Zap, "Faster Operations", "Agents automate repetitive decisions and reduce manual work."],
+            [Users, "Augmented Workforce", "Employees receive insights that improve service and decision-making."],
+            [ShieldCheck, "Responsible AI", "Built with privacy, transparency, and ethical governance in mind."],
+          ].map(([Icon, title, text]) => (
+            <div key={title} className="rounded-3xl bg-white p-6 shadow-sm border border-white">
+              <Icon className="w-9 h-9 text-[#1E5BFF] mb-4" />
+              <h3 className="font-black text-xl text-[#0B1F6D] mb-2">{title}</h3>
+              <p className="text-slate-600">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="how" className="py-20 px-6 bg-white">
+        <SectionTitle eyebrow="How it works" title="Simple Setup. Continuous Optimization." />
+        <div className="max-w-6xl mx-auto grid md:grid-cols-4 gap-5">
+          {["Connect retail data", "AI analyzes behavior", "Agents recommend actions", "Teams improve outcomes"].map((step, i) => (
+            <div key={step} className="relative rounded-3xl border border-[#DCE6F5] p-6 bg-white shadow-sm">
+              <div className="w-12 h-12 rounded-full bg-[#1E5BFF] text-white flex items-center justify-center font-black text-xl mb-5">{i + 1}</div>
+              <h3 className="font-black text-[#0B1F6D] text-xl">{step}</h3>
+              <p className="text-slate-600 mt-3">{i === 0 ? "Import sales, inventory, customer, and operational data." : i === 1 ? "Identify patterns, demand signals, and customer preferences." : i === 2 ? "Generate decisions for inventory, pricing, staffing, and personalization." : "Measure results and continuously refine performance."}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="pricing" className="py-20 px-6 bg-[#F8FAFC]">
+        <SectionTitle eyebrow="Pricing" title="Plans for Every Retail Stage" subtitle="Choose the level of intelligence your retail team needs." />
+        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-6">
+          <PricingCard name="Starter" price="$299" features={["AI recommendation dashboard", "Basic inventory insights", "Monthly performance reports", "Email support"]} />
+          <PricingCard name="Professional" price="$799" highlighted features={["Personal shopping agent", "Inventory automation", "Real-time store analytics", "Priority support"]} />
+          <PricingCard name="Enterprise" price="Custom" features={["Multi-store AI agents", "ERP integration", "Advanced governance controls", "Dedicated success manager"]} />
+        </div>
+      </section>
+
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto rounded-[2rem] bg-[#0B1F6D] text-white p-10 md:p-14 grid md:grid-cols-2 gap-10 items-center overflow-hidden relative">
+          <div className="absolute right-0 bottom-0 w-96 h-96 bg-[#1E5BFF]/30 blur-3xl rounded-full" />
+          <div className="relative">
+            <BrainCircuit className="w-12 h-12 text-cyan-300 mb-5" />
+            <h2 className="text-4xl md:text-5xl font-black leading-tight">AI is no longer a retail add-on. It is the new operating system.</h2>
+            <p className="mt-5 text-blue-100 text-lg">RetailAI helps businesses turn data into decisions, decisions into actions, and actions into measurable growth.</p>
+          </div>
+          <div className="relative grid grid-cols-2 gap-4">
+            {[["24/7", "AI assistance"], ["-31%", "stockouts"], ["+24%", "conversion lift"], ["4.7/5", "customer sentiment"]].map(([num, label]) => (
+              <div key={label} className="rounded-3xl bg-white/10 border border-white/15 p-6 backdrop-blur">
+                <p className="text-4xl font-black">{num}</p>
+                <p className="text-blue-100 mt-2">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="py-20 px-6 bg-[#EAF2FF]">
+        <SectionTitle eyebrow="Contact" title="Book a Demo" subtitle="See how AI agents can improve your retail operations and customer experience." />
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+          <div className="rounded-3xl bg-white p-8 border border-[#DCE6F5] shadow-sm">
+            <h3 className="text-2xl font-black text-[#0B1F6D] mb-6">Let’s talk retail AI</h3>
+            <div className="space-y-5 text-slate-600">
+              <p className="flex gap-3"><Mail className="text-[#1E5BFF]" /> hello@retailai-demo.com</p>
+              <p className="flex gap-3"><Phone className="text-[#1E5BFF]" /> +1 (555) 010-2026</p>
+              <p className="flex gap-3"><Building2 className="text-[#1E5BFF]" /> AI Retail Innovation Lab</p>
+            </div>
+          </div>
+          <form className="rounded-3xl bg-white p-8 border border-[#DCE6F5] shadow-sm space-y-4" onSubmit={(e) => e.preventDefault()}>
+            {[
+              ["name", "Full name"],
+              ["company", "Company"],
+              ["email", "Email"],
+            ].map(([key, label]) => (
+              <input key={key} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} placeholder={label} className="w-full px-5 py-4 rounded-2xl border border-[#DCE6F5] outline-none focus:ring-4 focus:ring-blue-100" />
+            ))}
+            <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us about your retail challenge" rows={4} className="w-full px-5 py-4 rounded-2xl border border-[#DCE6F5] outline-none focus:ring-4 focus:ring-blue-100" />
+            <button className="w-full py-4 rounded-2xl bg-[#1E5BFF] text-white font-black shadow-xl shadow-blue-500/25">Request Demo</button>
+          </form>
+        </div>
+      </section>
+
+      <footer className="py-8 px-6 bg-[#0B1F6D] text-white">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-4 items-center">
+          <p className="font-black text-xl">RetailAI</p>
+          <p className="text-blue-100 text-sm">AI in Retail Landing Page | Vibe Coding Tool: ChatGPT Canvas</p>
+        </div>
+      </footer>
+    </main>
+  );
+}
